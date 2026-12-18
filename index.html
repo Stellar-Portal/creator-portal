@@ -658,6 +658,20 @@ main.wrap.zoom-leave-back { transition: transform .14s ease-in, opacity .14s eas
 main.wrap.zoom-in { animation: cp-zoom-in .42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { main.wrap.zoom-in, main.wrap.zoom-out { animation: none; } main.wrap.zoom-leave, main.wrap.zoom-leave-back { transition: none; transform: none; opacity: 1; } }
+
+/* advocates: archive of finished campaigns */
+.archive { margin-top: 18px; }
+.archive-toggle { width: 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 48px; }
+.archive-toggle .hint { margin: 0; flex: 1; }
+.archive-toggle .chev { margin-left: auto; color: var(--muted); }
+.archive-list { display: grid; gap: 8px; margin-top: 8px; }
+.arch-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 48px; }
+.arch-row:hover, .archive-toggle:hover { border-color: var(--accent); }
+.arch-name { flex: 1 1 200px; min-width: 0; } .arch-meta { font-size: 13px; color: var(--muted); } .arch-row .chev { color: var(--muted); }
+.camp-arch { border-color: var(--accent); }
+.pill.upd { background: #fff4e5; color: #8a4b00; }
+.upd-note { margin: 10px 0 0; background: #fff8ec; border-color: #f2d7a6; color: #5c3a00; }
+.chg-note { margin: 4px 0 0 26px; }
 </style>
 
 <div id="app"><div class="loading">Loading…</div></div>
@@ -794,7 +808,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     });
   }
   /* Must match VERSION in Code.gs. */
-  var SCRIPT_VERSION = '2026-11-24.2';   // the oldest Code.gs this page works with
+  var SCRIPT_VERSION = '2026-12-18.1';   // the oldest Code.gs this page works with
   function scriptTooOld(d) { return !d || !d.version || String(d.version) < SCRIPT_VERSION; }
   /** Fills in anything an older script doesn't send, so the page never gets stuck. */
   function normalize(d) {
@@ -927,16 +941,18 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
   /* ── creator page ──────────────────────────────────────── */
   function creatorPage() {
     var d = S.data, tab = S.ctab || 'send';
+    // Running = Active and they still have videos to send. Finished or Ended campaigns go to the archive.
+    var running = d.campaigns.filter(isRunning), archived = d.campaigns.filter(function (c) { return !isRunning(c); });
     var active = d.campaigns.filter(function (c) { return c.status === 'Active'; });
-    if (!active.some(function (c) { return c.id === S.campaign; })) S.campaign = active.length === 1 ? active[0].id : '';
+    if (!active.some(function (c) { return c.id === S.campaign; })) S.campaign = running.length === 1 ? running[0].id : '';
     var h = '<header class="gnav"><div class="gnav-in"><img src="' + LOGO_D + '" alt="Stellar">' + guideLink('guide-top') + '</div></header><main class="wrap">';
     h += '<section><h1>Hi, ' + esc(d.name) + '</h1><p class="lede">Only you and the Stellar team can see this page.</p></section>';
     h += installTip();
-    var missing = missingLogins().length, fresh = d.campaigns.filter(isNewCampaign).length;
+    var missing = missingLogins().length, fresh = running.filter(function (c) { return isNewCampaign(c) || isUpdated(c); }).length;
     h += '<nav class="tabs ctabs" aria-label="Sections">' + [['send', 'Send links'], ['campaigns', 'Campaigns'], ['posts', 'My posts'], ['details', 'My details']].map(function (t) {
-      var n = t[0] === 'campaigns' ? d.campaigns.length : t[0] === 'posts' ? d.posts.length : 0;
+      var n = t[0] === 'campaigns' ? running.length : t[0] === 'posts' ? d.posts.length : 0;
       var dot = t[0] === 'details' && missing ? '<span class="tab-dot" aria-label="' + plural(missing, 'login') + ' to add">' + missing + '</span>'
-        : t[0] === 'campaigns' && fresh ? '<span class="tab-dot" aria-label="' + plural(fresh, 'new campaign') + '">' + fresh + '</span>' : '';
+        : t[0] === 'campaigns' && fresh ? '<span class="tab-dot" aria-label="' + plural(fresh, 'new or updated campaign') + '">' + fresh + '</span>' : '';
       return '<button type="button" data-act="ctab" data-v="' + t[0] + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + (n && !dot ? ' <span class="num tab-n">' + n + '</span>' : '') + dot + '</button>';
     }).join('') + '</nav>';
 
@@ -949,9 +965,11 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       } else {
         var accs = d.accounts;
         S.rows.forEach(function (r) { if (r.account == null) r.account = defaultAccount(); });
+        var opt = function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === S.campaign ? ' selected' : '') + '>' + esc(c.name) + '</option>'; };
+        var doneActive = active.filter(function (c) { return !isRunning(c); });
         h += '<div class="camp-pick"><label class="lbl" for="f-campaign">Campaign</label><select class="input" id="f-campaign" data-k="campaign">' +
-          (active.length > 1 ? '<option value="">Choose a campaign…</option>' : '') +
-          active.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === S.campaign ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></div>';
+          (active.length > 1 || !running.length ? '<option value="">Choose a campaign…</option>' : '') +
+          running.map(opt).join('') + (doneActive.length ? '<optgroup label="All videos sent">' + doneActive.map(opt).join('') + '</optgroup>' : '') + '</select></div>';
         var cur = active.filter(function (c) { return c.id === S.campaign; })[0];
         if (cur && (toInt(cur.myVideos) || cur.deadline)) {
           var sent = d.posts.filter(function (p) { return p.campaignId === cur.id; }).length, tg = toInt(cur.myVideos);
@@ -969,17 +987,22 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
 
     if (tab === 'campaigns') {
       if (!d.campaigns.length) h += '<div class="empty">You’re not on any campaigns yet.</div>';
-      else h += '<section class="camp-cards" aria-label="Your campaigns">' + d.campaigns.map(function (c) {
-        var mine = d.posts.filter(function (p) { return p.campaignId === c.id; }).length;
-        return '<article class="camp"><div class="camp-top"><h2>' + esc(c.name) + '</h2><span class="row-actions">' + (isNewCampaign(c) ? '<span class="pill new">New</span>' : '') +
-          '<span class="pill ' + (c.status === 'Active' ? 'active' : 'ended') + '">' + esc(c.status) + '</span></span></div>' +
-          (c.artist ? '<div class="muted">' + esc(c.artist) + '</div>' : '') +
-          myTargetHtml(c, mine) +
-          soundsHtml(c.sounds, true) +
-          (c.brief ? '<p class="brief">' + esc(c.brief) + '</p>' : '') +
-          '<div class="row-actions camp-foot"><span class="hint">' + (toInt(c.myVideos) ? mine + ' of ' + toInt(c.myVideos) + ' videos sent' : plural(mine, 'post') + ' sent') + '</span>' +
-          (c.status === 'Active' ? '<button class="btn sm" type="button" data-act="send-for" data-id="' + esc(c.id) + '" style="margin-left:auto">Send links for this campaign</button>' : '') + '</div></article>';
-      }).join('') + '</section>';
+      else {
+        if (!running.length) h += '<div class="empty">No running campaigns right now. The team will add you when a new one starts.' + (archived.length ? ' Finished campaigns are in the archive below.' : '') + '</div>';
+        else h += '<section class="camp-cards" aria-label="Running campaigns">' + running.map(function (c) { return campCard(c, false); }).join('') + '</section>';
+        if (archived.length) {
+          var open = S.archiveOpen;
+          h += '<section class="archive" aria-label="Archive"><button class="archive-toggle" type="button" data-act="archive-toggle" aria-expanded="' + !!open + '">' +
+            '<span><b>Archive</b> <span class="faint">· ' + plural(archived.length, 'campaign') + '</span></span><span class="hint">Ended, or all your videos sent</span><span class="chev" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>';
+          if (open) h += '<div class="archive-list">' + archived.map(function (c) {
+            if (S.openArchived === c.id) return campCard(c, true);
+            var mine = d.posts.filter(function (p) { return p.campaignId === c.id; }).length;
+            return '<button class="arch-row" type="button" data-act="arch-open" data-id="' + esc(c.id) + '"><span class="arch-name"><b>' + esc(c.name) + '</b>' + (c.artist ? '<span class="faint"> · ' + esc(c.artist) + '</span>' : '') + '</span>' +
+              '<span class="arch-meta">' + archLabel(c) + ' · ' + (toInt(c.myVideos) ? mine + ' of ' + toInt(c.myVideos) + ' videos' : plural(mine, 'post')) + '</span><span class="chev" aria-hidden="true">›</span></button>';
+          }).join('') + '</div>';
+          h += '</section>';
+        }
+      }
     }
 
     if (tab === 'posts') {
@@ -1015,6 +1038,22 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       var name = s.label || (n > 1 ? 'Sound ' + (i + 1) : (big ? 'Open the sound' : 'Sound'));
       return s.url ? '<a class="sound" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">♪ ' + esc(name) + '</a>' : '<span class="snd-txt">♪ ' + esc(s.label) + '</span>';
     }).join('') + '</div>';
+  }
+  function isRunning(c) { return c.status === 'Active' && !c.finished; }
+  function isUpdated(c) { var n = daysSince(c.changedOn); return isRunning(c) && n != null && n <= 7 && !isNewCampaign(c); }
+  function archLabel(c) { return c.status !== 'Active' ? 'Ended' + (c.endedOn ? ' ' + fmtDate(c.endedOn) : '') : 'All videos sent'; }
+  /** One campaign: name, status, their amount, sounds and brief. In the archive it can be closed again. */
+  function campCard(c, archived) {
+    var d = S.data, mine = d.posts.filter(function (p) { return p.campaignId === c.id; }).length;
+    var pill = archived ? '<span class="pill ended">' + esc(archLabel(c)) + '</span>' : (isNewCampaign(c) ? '<span class="pill new">New</span>' : isUpdated(c) ? '<span class="pill upd">Updated</span>' : '') + '<span class="pill active">Active</span>';
+    return '<article class="camp' + (archived ? ' camp-arch' : '') + '"><div class="camp-top"><h2>' + esc(c.name) + '</h2><span class="row-actions">' + pill +
+        (archived ? '<button class="btn ghost sm" type="button" data-act="arch-close" aria-label="Close ' + esc(c.name) + '">Close</button>' : '') + '</span></div>' +
+      (c.artist ? '<div class="muted">' + esc(c.artist) + '</div>' : '') +
+      (!archived && isUpdated(c) && c.changes ? '<div class="notice upd-note" role="status">Updated ' + fmtDate(c.changedOn) + ': the team changed the ' + esc(String(c.changes).replace(/, ([^,]*)$/, ' and $1')) + '.</div>' : '') +
+      myTargetHtml(c, mine) + soundsHtml(c.sounds, true) +
+      (c.brief ? '<p class="brief">' + esc(c.brief) + '</p>' : '') +
+      '<div class="row-actions camp-foot"><span class="hint">' + (toInt(c.myVideos) ? mine + ' of ' + toInt(c.myVideos) + ' videos sent' : plural(mine, 'post') + ' sent') + '</span>' +
+      (c.status === 'Active' ? '<button class="btn sm" type="button" data-act="send-for" data-id="' + esc(c.id) + '" style="margin-left:auto">' + (archived ? 'Send another link' : 'Send links for this campaign') + '</button>' : '') + '</div></article>';
   }
   function isNewCampaign(c) { var n = daysSince(c.added); return c.status === 'Active' && n != null && n <= 7; }
   function loginFor(acc) { return (S.data.logins || []).filter(function (l) { return l.account.toLowerCase() === String(acc).toLowerCase(); })[0]; }
@@ -1808,9 +1847,32 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
         '<div class="mfoot"><button class="btn sm" type="button" id="e-split" data-act="split"' + (assignState(e).canSplit ? '' : ' disabled') + '>Evenly split</button>' +
         '<div id="e-assign" class="assign">' + assignHtml(e) + '</div></div>' +
         '<label class="check"><input type="checkbox" id="e-notify"' + (e.notify ? ' checked' : '') + '> Let the creators I add know (email, and a phone notification if they turned those on)</label>' +
+        (e.id && e.was ? '<label class="check"><input type="checkbox" id="e-notify-changes"' + (e.notifyChanges ? ' checked' : '') + '> Tell the creators on this campaign when I change the brief, sounds, deadline or their amount of videos</label>' +
+          '<p class="hint chg-note" id="e-chg">' + changeNote(e) + '</p>' : '') +
       '</div>' +
       '</div><p class="hint">Creators see the campaign name, artist, sounds, brief, the deadline and their own amount of videos. They never see who else is on it. Ended campaigns stop taking new links.</p>' +
       '<div class="row-actions"><button class="btn primary" type="button" id="e-save" data-act="save-campaign"' + (over ? ' disabled' : '') + '>' + (isNew ? 'Create campaign' : 'Save changes') + '</button><button class="btn ghost" type="button" data-act="cancel-edit">Cancel</button></div></section>';
+  }
+  /** What advocates will be told about when this edit is saved (brief, sounds, deadline, and whose amount changed). */
+  function pendingChanges(e) {
+    if (!e || !e.was) return { list: [], people: [] };
+    var list = [], snd = JSON.stringify(e.sounds.map(function (x) { return [String(x.label || '').trim(), String(x.url || '').trim()]; }).filter(function (x) { return x[0] || x[1]; }));
+    if (String(e.brief || '').trim() !== String(e.was.brief).trim()) list.push('brief');
+    if (snd !== e.was.sounds) list.push('sounds');
+    if (String(e.deadline || '') !== e.was.deadline) list.push('deadline');
+    var people = e.members.filter(function (m) { return e.was.videos[m.creatorId] != null && String(m.videos || '') !== e.was.videos[m.creatorId]; })
+      .map(function (m) { var cr = creatorById(m.creatorId); return cr ? cr.name : ''; }).filter(Boolean);
+    return { list: list, people: people };
+  }
+  function changeNote(e) {
+    var p = pendingChanges(e), n = e.members.filter(function (m) { return e.orig[m.creatorId]; }).length;
+    if (e.status === 'Ended') return 'Ended campaigns don’t send updates.';
+    if (!p.list.length && !p.people.length) return 'Nothing to tell them yet: change the brief, sounds, deadline or someone’s amount and they’ll get an email and a phone notification when you save.';
+    if (!e.notifyChanges) return 'Changes won’t be sent.';
+    var bits = [];
+    if (p.list.length) bits.push('the ' + p.list.join(', ') + ' → ' + plural(n, 'creator') + ' on this campaign (except anyone who already sent all their videos)');
+    if (p.people.length) bits.push('new amount of videos → ' + p.people.join(', '));
+    return 'Will be sent when you save: ' + bits.join('; ') + '.';
   }
   function assignState(e) {
     var total = toInt(e.totalVideos), sum = 0;
@@ -2200,6 +2262,9 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
   var actions = {
     'add-row': function () { var prev = S.rows[S.rows.length - 1]; S.rows.push({ link: '', date: prev.date || todayIso(), account: prev.account, newAcc: prev.newAcc }); S.result = null; render(); var el = document.getElementById('link-' + (S.rows.length - 1)); if (el) el.focus(); },
     'acc-cancel': function (el) { var r = S.rows[+el.dataset.i]; r.newAcc = false; r.account = defaultAccount(); render(); },
+    'archive-toggle': function () { S.archiveOpen = !S.archiveOpen; if (!S.archiveOpen) S.openArchived = null; render(); },
+    'arch-open': function (el) { S.openArchived = el.dataset.id; render(); },
+    'arch-close': function () { S.openArchived = null; render(); },
     'ctab': function (el) { S.ctab = el.dataset.v; S.armed = null; S.editPost = null; if (el.dataset.v !== 'send') S.result = null; render(); window.scrollTo(0, 0); },
     'send-for': function (el) { S.campaign = el.dataset.id; S.ctab = 'send'; S.result = null; render(); window.scrollTo(0, 0); var i = document.getElementById('link-0'); if (i) i.focus(); },
     'rm-row': function (el) { S.rows.splice(+el.dataset.i, 1); render(); },
@@ -2282,6 +2347,8 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       var c = campaignById(S.campaignId); S.sugOpen = false;
       var orig = {}; membersOf(c.id).forEach(function (m) { orig[m.creatorId] = true; });
       S.edit = { id: c.id, name: c.name, artist: c.artist, brief: c.brief, status: c.status, deadline: c.deadline || '', totalVideos: c.totalVideos || '', q: '', notify: true, orig: orig,
+        notifyChanges: true, was: { brief: c.brief || '', deadline: c.deadline || '', sounds: JSON.stringify((c.sounds || []).map(function (x) { return [x.label || '', x.url || '']; })),
+          videos: membersOf(c.id).reduce(function (o, m) { o[m.creatorId] = String(m.videos || ''); return o; }, {}) },
         sounds: (c.sounds && c.sounds.length ? c.sounds : [{ label: '', url: '' }]).map(function (x) { return { label: x.label, url: x.url }; }),
         members: membersOf(c.id).map(function (m) { return { creatorId: m.creatorId, videos: m.videos || '' }; })
           .sort(function (a, b) { var x = creatorById(a.creatorId), y = creatorById(b.creatorId); return (x ? x.name : '').localeCompare(y ? y.name : ''); }) };
@@ -2315,7 +2382,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       if (assignState(e).over) { toast('You’ve assigned more videos than the campaign total.', true); return; }
       var badSnd = e.sounds.filter(function (x) { return String(x.url || '').trim() && !isUrl(x.url); })[0];
       if (badSnd) { toast('Sound links should start with https://', true); return; }
-      var payload = { id: e.id, name: e.name, artist: e.artist, brief: e.brief, status: e.status, deadline: e.deadline, totalVideos: e.totalVideos, notify: !!e.notify,
+      var payload = { id: e.id, name: e.name, artist: e.artist, brief: e.brief, status: e.status, deadline: e.deadline, totalVideos: e.totalVideos, notify: !!e.notify, notifyChanges: !!e.notifyChanges,
         sounds: e.sounds.map(function (x) { return { label: String(x.label || '').trim(), url: String(x.url || '').trim() }; }).filter(function (x) { return x.label || x.url; }),
         members: e.members.map(function (m) { return { creatorId: m.creatorId, videos: m.videos }; }) };
       call('adminSaveCampaign', [S.key, payload], function (d) {
@@ -2327,6 +2394,14 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
         var unreached = em ? em.noEmail.filter(function (n) { return !em.pushed || em.pushed.indexOf(n) < 0; }) : [];
         if (unreached.length) bits.push(unreached.join(', ') + ' couldn’t be notified (no email)');
         if (em && em.failed.length) bits.push('couldn’t email ' + em.failed.join(', '));
+        var ct = d.changesTold;
+        if (ct) {
+          var told = ct.sent.concat(ct.pushed.filter(function (n) { return ct.sent.indexOf(n) < 0; }));
+          bits.push(told.length ? 'told ' + told.join(', ') + ' about the changes' : 'no one could be told about the changes');
+          if (ct.noEmail.length) bits.push(ct.noEmail.join(', ') + ' have no email or phone notifications');
+          if (ct.failed.length) bits.push('couldn’t email ' + ct.failed.join(', '));
+          if (ct.skipped.length) bits.push(ct.skipped.join(', ') + ' already sent all their videos, so not told');
+        }
         toast((e.id ? 'Saved' : 'Campaign created') + (bits.length ? ' · ' + bits.join(' · ') : ''));
       });
     },
@@ -2460,7 +2535,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     var el = ev.target.closest('[data-act]');
     if (!el || el.dataset.act === 'member') return;
     // While waiting on Google, moving around is fine; anything that saves says why it can't run yet
-    var NAV = /^(tab|open|back|open-cr|back-cr|ctab|filter|group-filter|group-match|gdrop|row-exp|group-all|export-accounts|track-errs|cancel-edit|cancel-cr-edit|cancel-mine|lg-cancel|al-cancel|lg-req-cancel|show-old|close-tip|show-tip|tip-os|push-hint-close|drill-month|drill-back|quota-view|a-range|all-recent|drill-all)$/;
+    var NAV = /^(tab|open|back|open-cr|back-cr|ctab|filter|group-filter|group-match|gdrop|row-exp|group-all|export-accounts|track-errs|cancel-edit|cancel-cr-edit|cancel-mine|lg-cancel|al-cancel|lg-req-cancel|show-old|close-tip|show-tip|tip-os|push-hint-close|drill-month|drill-back|quota-view|a-range|all-recent|drill-all|archive-toggle|arch-open|arch-close)$/;
     if (S.busy && !NAV.test(el.dataset.act)) { ev.preventDefault(); stillBusy(); return; }
     var fn = actions[el.dataset.act]; if (fn) { ev.preventDefault(); fn(el, ev); }
   });
@@ -2489,6 +2564,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       render(); return;
     }
     if (el.id === 'e-notify' && S.edit) { S.edit.notify = el.checked; render(); return; }
+    if (el.id === 'e-notify-changes' && S.edit) { S.edit.notifyChanges = el.checked; var cn = document.getElementById('e-chg'); if (cn) cn.innerHTML = changeNote(S.edit); return; }
     if (el.dataset.k === 'campaign') { S.campaign = el.value; S.result = null; render(); return; }
     if (el.dataset.k === 'ep-acc' && S.editPost) {
       if (el.value === '__new') { S.editPost.newAcc = true; S.editPost.account = ''; render(); var na = document.getElementById('ep-acc'); if (na) na.focus(); }
@@ -2507,6 +2583,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
   });
   app.addEventListener('input', function (ev) {
     var el = ev.target;
+    if (S.edit && (el.dataset.e || el.dataset.snd || el.dataset.mv)) setTimeout(function () { var cn = document.getElementById('e-chg'); if (cn && S.edit) cn.innerHTML = changeNote(S.edit); }, 0);
     if (el.id === 'e-search' && S.edit) { S.edit.q = el.value; S.sugOpen = true; refreshSuggest(); return; }
     if (el.dataset.mv && S.edit) {
       S.edit.members.forEach(function (m) { if (m.creatorId === el.dataset.mv) m.videos = el.value; });
