@@ -456,7 +456,7 @@ td { padding: 14px 16px; border-bottom-color: #f0f0f0; }
   .team .shell-content { margin-left: 0; }
   .team .wrap { padding: 20px 16px 48px; }
 }
-@media (max-width: 420px) { .nav-item svg { display: none; } .nav-item { padding: 8px 5px; font-size: 12.5px; } .sidebar { gap: 6px; padding-left: 12px; padding-right: 8px; } .sb-brand img { height: 18px; width: auto; } .sb-brand span { display: none; } }
+@media (max-width: 420px) { .nav-item svg { display: none; } .nav-item svg { display: block !important; width: 20px; height: 20px; } .nav-item .nav-t { display: none; } .nav-item[aria-current="page"] .nav-t { display: inline; margin-left: -4px; } .nav-item { display: inline-flex; align-items: center; } .nav-item { padding: 8px 5px; font-size: 12.5px; } .sidebar { gap: 6px; padding-left: 12px; padding-right: 8px; } .sb-brand img { height: 18px; width: auto; } .sb-brand span { display: none; } }
 
 /* creators: thin black bar with the white logo */
 .gnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #000; height: 48px; display: flex; align-items: center; }
@@ -672,6 +672,51 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
 .pill.upd { background: #fff4e5; color: #8a4b00; }
 .upd-note { margin: 10px 0 0; background: #fff8ec; border-color: #f2d7a6; color: #5c3a00; }
 .chg-note { margin: 4px 0 0 26px; }
+
+/* advocates: bell and messages */
+.gnav .guide-top { margin-left: auto; }
+.gnav-ico { position: relative; width: 40px; height: 40px; display: inline-grid; place-items: center; border: 0; border-radius: 99px; background: transparent; color: rgba(255,255,255,0.85); cursor: pointer; margin-left: -4px; }
+.gnav-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.gnav-ico:hover, .gnav-ico.on { color: #fff; background: rgba(255,255,255,0.12); }
+.ico-badge { position: absolute; top: 3px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 99px; background: #e5352b; color: #fff; font: 700 11px/17px var(--f-sans, system-ui); text-align: center; border: 2px solid #000; }
+.inbox-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
+.inbox-head h2 { margin: 0; }
+.inbox-list { display: grid; gap: 8px; }
+.nf { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.nf:disabled { cursor: default; }
+.nf.unread, .msg.unread { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.nf-ico { flex: none; width: 32px; height: 32px; border-radius: 99px; display: grid; place-items: center; font-weight: 700; background: #e8ecfd; color: var(--accent); }
+.nf-ico.k-updated { background: #fff4e5; color: #8a4b00; }
+.nf-main { display: grid; gap: 2px; flex: 1; min-width: 0; font-size: 14px; } .nf-main span { color: var(--muted); }
+.nf-when { font-size: 12px; } .nf .chev { color: var(--muted); align-self: center; }
+.msg { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.msg-top { display: flex; align-items: center; gap: 10px; }
+.msg-av { width: 34px; height: 34px; border-radius: 99px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+.msg-who { display: grid; font-size: 14px; flex: 1; } .msg-who .faint { font-size: 12px; }
+.msg h3 { margin: 12px 0 4px; font-size: 16px; }
+.msg-text { margin: 0; white-space: pre-line; line-height: 1.5; }
+/* team: messages */
+.msg-to { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 10px; }
+.msg-to .lbl { margin: 0; }
+.msg-pick { margin: 0 0 12px; }
+.msg-q { max-width: 320px; margin-bottom: 8px; }
+.msg-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 2px 12px; max-height: 220px; overflow: auto; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; }
+.msg-person { margin: 0; }
+textarea.input.msg-body { min-height: 240px; }
+.msg-sum { margin: 10px 0 12px; }
+.msg-sent { display: grid; }
+.ms-row { border-top: 1px solid var(--line); padding: 12px 0; } .ms-row:first-child { border-top: 0; padding-top: 0; }
+.ms-row summary { display: flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; flex-wrap: wrap; }
+.ms-row summary::-webkit-details-marker { display: none; }
+.ms-main { display: grid; gap: 2px; flex: 1; min-width: 200px; } .ms-title { font-weight: 600; } .ms-meta { font-size: 13px; color: var(--muted); }
+.ms-read { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ms-body { white-space: pre-line; margin: 10px 0 8px; padding: 12px 14px; background: var(--surface-2); border-radius: 10px; font-size: 14px; }
+
+.pend-note { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; }
+.pend-note span { flex: 1; min-width: 200px; }
+.pend-list { display: grid; gap: 6px; margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.pend-list .check { align-items: flex-start; margin: 0; }
+.pend-list .hint { margin: 4px 0 0; }
 </style>
 
 <div id="app"><div class="loading">Loading…</div></div>
@@ -808,7 +853,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     });
   }
   /* Must match VERSION in Code.gs. */
-  var SCRIPT_VERSION = '2026-12-18.1';   // the oldest Code.gs this page works with
+  var SCRIPT_VERSION = '2026-12-18.3';   // the oldest Code.gs this page works with
   function scriptTooOld(d) { return !d || !d.version || String(d.version) < SCRIPT_VERSION; }
   /** Fills in anything an older script doesn't send, so the page never gets stuck. */
   function normalize(d) {
@@ -907,6 +952,8 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     app.innerHTML = '<div class="loading">Loading…</div>';
     var fn = boot.mode === 'admin' ? 'adminView' : 'creatorView';
     if (boot.mode === 'creator' && /campaigns/.test(location.hash || '')) S.ctab = 'campaigns';
+    if (boot.mode === 'creator' && /messages/.test(location.hash || '')) S.ctab = 'msgs';
+    if (boot.mode === 'creator' && /notifications/.test(location.hash || '')) S.ctab = 'notifs';
     api(fn, S.key).then(function (d) {
       S.data = normalize(d);
       try { render(); } catch (e) { showCrash(e); app.innerHTML = '<div class="gate">' + brand() + '<h1>This page couldn’t open</h1><p class="muted">' +
@@ -945,7 +992,15 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     var running = d.campaigns.filter(isRunning), archived = d.campaigns.filter(function (c) { return !isRunning(c); });
     var active = d.campaigns.filter(function (c) { return c.status === 'Active'; });
     if (!active.some(function (c) { return c.id === S.campaign; })) S.campaign = running.length === 1 ? running[0].id : '';
-    var h = '<header class="gnav"><div class="gnav-in"><img src="' + LOGO_D + '" alt="Stellar">' + guideLink('guide-top') + '</div></header><main class="wrap">';
+    var un = unreadCounts();
+    var icon = function (act, label, n, svg, on) {
+      return '<button class="gnav-ico' + (on ? ' on' : '') + '" type="button" data-act="' + act + '" aria-label="' + label + (n ? ', ' + n + ' new' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + svg +
+        (n ? '<span class="ico-badge" aria-hidden="true">' + (n > 9 ? '9+' : n) + '</span>' : '') + '</button>';
+    };
+    var h = '<header class="gnav"><div class="gnav-in"><img src="' + LOGO_D + '" alt="Stellar">' + guideLink('guide-top') +
+      icon('open-msgs', 'Messages', un.msgs, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4z"/></svg>', tab === 'msgs') +
+      icon('open-notifs', 'Notifications', un.notifs, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>', tab === 'notifs') +
+      '</div></header><main class="wrap">';
     h += '<section><h1>Hi, ' + esc(d.name) + '</h1><p class="lede">Only you and the Stellar team can see this page.</p></section>';
     h += installTip();
     var missing = missingLogins().length, fresh = running.filter(function (c) { return isNewCampaign(c) || isUpdated(c); }).length;
@@ -1019,6 +1074,8 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       h += '</section>';
     }
     if (tab === 'details') h += myDetailsHtml();
+    if (tab === 'notifs') h += notifsHtml();
+    if (tab === 'msgs') h += msgsHtml();
     if (window.API_URL && !isStandalone() && !installTip()) h += '<p class="foot"><button class="linkish" type="button" data-act="show-tip">How to add this page to your home screen</button></p>';
     return h + '</main>';
   }
@@ -1039,6 +1096,44 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       return s.url ? '<a class="sound" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">♪ ' + esc(name) + '</a>' : '<span class="snd-txt">♪ ' + esc(s.label) + '</span>';
     }).join('') + '</div>';
   }
+  /** How many bell updates and messages arrived since the advocate last opened each. */
+  function unreadCounts() {
+    var d = S.data, seen = d.seen || {};
+    return { notifs: (d.notifs || []).filter(function (n) { return n.at > (seen.notifs || ''); }).length,
+      msgs: (d.messages || []).filter(function (m) { return m.at > (seen.msgs || ''); }).length };
+  }
+  /** Opening the bell or Messages marks everything in it as read (on every device). */
+  function markSeen(which) {
+    var d = S.data, list = which === 'msgs' ? d.messages : d.notifs, key = which === 'msgs' ? 'msgs' : 'notifs';
+    d.seen = d.seen || {};
+    S.newSince = S.newSince || {}; S.newSince[key] = d.seen[key] || '';
+    if (!list || !list.length || list[0].at <= (d.seen[key] || '')) return;
+    d.seen[key] = list[0].at;
+    api('creatorMarkSeen', S.key, which).catch(function () {});
+  }
+  var NOTIF_ICO = { added: '＋', updated: '✎', amount: '#' };
+  function notifsHtml() {
+    var list = S.data.notifs || [], since = (S.newSince && S.newSince.notifs) || '';
+    var h = '<section class="inbox" aria-labelledby="nf-h"><div class="inbox-head"><h2 id="nf-h">Notifications</h2><span class="hint">Updates about your campaigns</span></div>';
+    if (!list.length) return h + '<div class="empty">Nothing yet. When you’re added to a campaign, or the team changes something you need to know, it shows up here.</div></section>';
+    return h + '<div class="inbox-list">' + list.map(function (n) {
+      var c = S.data.campaigns.filter(function (x) { return x.id === n.campaignId; })[0];
+      return '<button class="nf' + (n.at > since ? ' unread' : '') + '" type="button" data-act="notif-open" data-c="' + esc(n.campaignId) + '"' + (c ? '' : ' disabled') + '>' +
+        '<span class="nf-ico k-' + esc(n.kind) + '" aria-hidden="true">' + (NOTIF_ICO[n.kind] || '•') + '</span>' +
+        '<span class="nf-main"><b>' + esc(n.title) + '</b><span>' + esc(n.text) + '</span><span class="nf-when">' + fmtWhen(n.at) + '</span></span>' +
+        (c ? '<span class="chev" aria-hidden="true">›</span>' : '') + '</button>';
+    }).join('') + '</div></section>';
+  }
+  function msgsHtml() {
+    var list = S.data.messages || [], since = (S.newSince && S.newSince.msgs) || '';
+    var h = '<section class="inbox" aria-labelledby="mg-h"><div class="inbox-head"><h2 id="mg-h">Messages</h2><span class="hint">From the Stellar team</span></div>';
+    if (!list.length) return h + '<div class="empty">No messages yet. News from the team will show up here.</div></section>';
+    return h + '<div class="inbox-list">' + list.map(function (m) {
+      return '<article class="msg' + (m.at > since ? ' unread' : '') + '"><div class="msg-top"><span class="msg-av" aria-hidden="true">' + esc(String(m.from || 'S').charAt(0).toUpperCase()) + '</span>' +
+        '<span class="msg-who"><b>' + esc(m.from) + '</b><span class="faint">' + fmtWhen(m.at) + '</span></span>' + (m.kind === 'update' ? '<span class="pill new">What’s new</span>' : '') + '</div>' +
+        '<h3>' + esc(m.title) + '</h3><p class="msg-text">' + esc(m.body) + '</p></article>';
+    }).join('') + '</div></section>';
+  }
   function isRunning(c) { return c.status === 'Active' && !c.finished; }
   function isUpdated(c) { var n = daysSince(c.changedOn); return isRunning(c) && n != null && n <= 7 && !isNewCampaign(c); }
   function archLabel(c) { return c.status !== 'Active' ? 'Ended' + (c.endedOn ? ' ' + fmtDate(c.endedOn) : '') : 'All videos sent'; }
@@ -1046,7 +1141,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
   function campCard(c, archived) {
     var d = S.data, mine = d.posts.filter(function (p) { return p.campaignId === c.id; }).length;
     var pill = archived ? '<span class="pill ended">' + esc(archLabel(c)) + '</span>' : (isNewCampaign(c) ? '<span class="pill new">New</span>' : isUpdated(c) ? '<span class="pill upd">Updated</span>' : '') + '<span class="pill active">Active</span>';
-    return '<article class="camp' + (archived ? ' camp-arch' : '') + '"><div class="camp-top"><h2>' + esc(c.name) + '</h2><span class="row-actions">' + pill +
+    return '<article class="camp' + (archived ? ' camp-arch' : '') + '" id="camp-' + esc(c.id) + '"><div class="camp-top"><h2>' + esc(c.name) + '</h2><span class="row-actions">' + pill +
         (archived ? '<button class="btn ghost sm" type="button" data-act="arch-close" aria-label="Close ' + esc(c.name) + '">Close</button>' : '') + '</span></div>' +
       (c.artist ? '<div class="muted">' + esc(c.artist) + '</div>' : '') +
       (!archived && isUpdated(c) && c.changes ? '<div class="notice upd-note" role="status">Updated ' + fmtDate(c.changedOn) + ': the team changed the ' + esc(String(c.changes).replace(/, ([^,]*)$/, ' and $1')) + '.</div>' : '') +
@@ -1253,24 +1348,111 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
   function teamPage() {
     var nReq = S.data.creators.filter(function (c) { return c.logins.some(function (l) { return l.status === 'requested'; }); }).length;
     var nPay = S.data.creators.filter(function (c) { return c.pay && c.pay.due.length; }).length;
-    var tabs = [['campaigns', 'Campaigns', 0], ['creators', 'Creators', nReq], ['payments', 'Payments', nPay], ['analytics', 'Analytics', 0]];
-    var cur = S.view === 'creators' || S.view === 'payments' || S.view === 'analytics' ? S.view : 'campaigns';
+    var tabs = [['campaigns', 'Campaigns', 0], ['creators', 'Creators', nReq], ['payments', 'Payments', nPay], ['analytics', 'Analytics', 0], ['messages', 'Messages', (S.data.whatsNew || []).length]];
+    var cur = S.view === 'creators' || S.view === 'payments' || S.view === 'analytics' || S.view === 'messages' ? S.view : 'campaigns';
     var ICON = {
       campaigns: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
       creators: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>',
       payments: '<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>',
-      analytics: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>' };
+      analytics: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>',
+      messages: '<svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>' };
     var h = '<aside class="sidebar"><div class="sb-brand"><img src="' + LOGO_D + '" alt="Stellar"><span>Advocates</span></div>' +
       '<nav class="nav" aria-label="Sections"><div class="nav-label">Team</div>' + tabs.map(function (t) {
-        return '<button type="button" class="nav-item" data-act="tab" data-v="' + t[0] + '"' + (cur === t[0] ? ' aria-current="page"' : '') + '>' + ICON[t[0]] + t[1] +
+        return '<button type="button" class="nav-item" data-act="tab" data-v="' + t[0] + '" aria-label="' + t[1] + '"' + (cur === t[0] ? ' aria-current="page"' : '') + '>' + ICON[t[0]] + '<span class="nav-t">' + t[1] + '</span>' +
           (t[2] ? '<span class="tab-dot" aria-label="' + t[2] + ' need attention">' + t[2] + '</span>' : '') + '</button>';
       }).join('') + '</nav><div class="sb-foot">Team view</div></aside><div class="shell-content"><main class="wrap">' + versionBanner();
     if (cur === 'creators') h += S.creatorId && creatorById(S.creatorId) ? (S.drill && S.drill.creatorId === S.creatorId ? monthDrill(creatorById(S.creatorId)) : creatorDetail(creatorById(S.creatorId))) : creatorsTab();
     else if (cur === 'payments') h += paymentsTab();
     else if (cur === 'analytics') h += analyticsTab();
+    else if (cur === 'messages') h += messagesTab();
     else if (S.campaignId && campaignById(S.campaignId)) h += campaignDetail(campaignById(S.campaignId));
     else h += campaignList();
     return h + '</main></div>';
+  }
+  /* ── Messages: write to everyone, to groups or to chosen advocates ── */
+  function msgDraft() {
+    if (!S.msg) S.msg = { kind: 'message', to: 'all', groups: [], people: [], title: '', body: '', from: S.data.msgFrom || '', push: true, email: false, q: '', covers: [] };
+    return S.msg;
+  }
+  /** The portal update text, built from the new things advocates haven't been told about (ticked ones only). */
+  function updateDraft(ids) {
+    var items = (S.data.whatsNew || []).filter(function (c) { return ids.indexOf(c.id) >= 0; });
+    if (!items.length) return { title: '', body: '' };
+    return { title: items.length === 1 ? 'New in your portal' : 'New in your portal: ' + items.length + ' updates',
+      body: 'Hi! Here’s what’s new in your portal:\n\n' + items.map(function (c) { return '• ' + c.text; }).join('\n') +
+        '\n\nTurn on phone notifications in My details so you don’t miss anything.' };
+  }
+  function setUpdateDraft(m) { var dr = updateDraft(m.covers); m.title = dr.title; m.body = dr.body; m.draft = dr; }
+  function msgRecipients(m) {
+    var all = S.data.creators;
+    if (m.kind === 'update' || m.to === 'all') return all;
+    if (m.to === 'groups') return all.filter(function (c) { return m.groups.some(function (g) { return hasTag(c.tags, g); }); });
+    return all.filter(function (c) { return m.people.indexOf(c.id) >= 0; });
+  }
+  function msgSummary(m) {
+    var r = msgRecipients(m), ph = r.filter(function (c) { return /^On/.test(c.push || ''); }).length, em = r.filter(function (c) { return c.email; }).length;
+    if (!r.length) return '<span class="faint">Choose who gets it.</span>';
+    return 'Goes to <b>' + plural(r.length, 'advocate') + '</b>' + (m.push ? ' · ' + ph + ' get a phone notification' : '') + (m.email ? ' · ' + em + ' get an email' : '') +
+      ' · everyone sees it under Messages in their portal';
+  }
+  function fmtWhen(at) {
+    var d = String(at || '').slice(0, 10), t = String(at || '').slice(11, 16), n = daysSince(d);
+    return (n === 0 ? 'Today' : n === 1 ? 'Yesterday' : fmtDate(d)) + (t ? ' at ' + t : '');
+  }
+  function messagesTab() {
+    var d = S.data, m = msgDraft(), isUpd = m.kind === 'update', groups = allTags();
+    var h = '<section><h1>Messages</h1><p class="lede">Write to all your advocates, to groups, or to chosen people. It lands under Messages in their portal, with a phone notification.</p></section>';
+    h += '<section class="card msg-compose" aria-labelledby="mc-h"><div class="card-head"><h2 id="mc-h">New message</h2>' +
+      '<div class="seg" role="group" aria-label="Type of message"><button type="button" data-act="msg-kind" data-v="message" aria-pressed="' + !isUpd + '">Message</button>' +
+      '<button type="button" data-act="msg-kind" data-v="update" aria-pressed="' + isUpd + '">Portal update</button></div></div>';
+    var pend = d.whatsNew || [];
+    if (!isUpd && pend.length) h += '<div class="notice upd-note pend-note" role="status"><span>Advocates haven’t been told about ' + plural(pend.length, 'new thing') + ' in the portal yet.</span>' +
+      '<button class="btn sm primary" type="button" data-act="msg-kind" data-v="update">Review the update</button></div>';
+    if (isUpd) {
+      h += '<p class="hint">A portal update tells advocates what’s new in the portal. It goes to everyone, and advocates who join later see it too.</p>';
+      if (!pend.length) h += '<div class="notice ok" role="status">Advocates have heard about everything new in the portal. You can still write your own update below.</div>';
+      else h += '<div class="pend-list"><span class="lbl">Not told yet: tick what this update covers</span>' + pend.map(function (c) {
+        return '<label class="check"><input type="checkbox" data-cover="' + esc(c.id) + '"' + (m.covers.indexOf(c.id) >= 0 ? ' checked' : '') + '> <span><span class="faint">' + fmtDate(c.date) + ' ·</span> ' + esc(c.text) + '</span></label>';
+      }).join('') + '<p class="hint">Ticking or unticking rewrites the draft below. Edit the text as you like before sending.</p></div>';
+    }
+    else h += '<div class="msg-to"><span class="lbl">To</span><div class="chips" role="group" aria-label="Who gets it">' + [['all', 'Everyone'], ['groups', 'Groups'], ['people', 'People']].map(function (o) {
+        return '<button type="button" class="chip" data-act="msg-to" data-v="' + o[0] + '" aria-pressed="' + (m.to === o[0]) + '">' + o[1] + '</button>';
+      }).join('') + '</div></div>';
+    if (!isUpd && m.to === 'groups') h += groups.length ? '<div class="chips msg-pick" role="group" aria-label="Groups">' + groups.map(function (g) {
+        var n = d.creators.filter(function (c) { return hasTag(c.tags, g); }).length;
+        return '<button type="button" class="chip" data-act="msg-group" data-v="' + esc(g) + '" aria-pressed="' + (m.groups.indexOf(g) >= 0) + '">' + esc(g) + ' <span class="faint">' + n + '</span></button>';
+      }).join('') + '</div>' : '<p class="hint">No groups yet. Add groups to advocates in Creators.</p>';
+    if (!isUpd && m.to === 'people') {
+      var q = String(m.q || '').toLowerCase();
+      h += '<input class="input msg-q" id="msg-q" data-msg="q" placeholder="Search advocates…" value="' + esc(m.q || '') + '" aria-label="Search advocates">' +
+        '<div class="msg-people" id="msg-people">' + peopleChecks(m, q) + '</div>';
+    }
+    h += '<div class="form-grid msg-fields"><div><label class="lbl" for="msg-from">From</label><input class="input" id="msg-from" data-msg="from" value="' + esc(m.from) + '" placeholder="Your name, e.g. Sam"></div>' +
+      '<div class="full"><label class="lbl" for="msg-title">Title</label><input class="input" id="msg-title" data-msg="title" maxlength="140" value="' + esc(m.title) + '" placeholder="e.g. Shows in January"></div>' +
+      '<div class="full"><label class="lbl" for="msg-body">Message</label><textarea class="input msg-body" id="msg-body" data-msg="body" placeholder="Write your message…">' + esc(m.body) + '</textarea></div></div>' +
+      '<label class="check"><input type="checkbox" id="msg-push"' + (m.push ? ' checked' : '') + '> Send a phone notification (to advocates who turned them on)</label>' +
+      '<label class="check"><input type="checkbox" id="msg-email"' + (m.email ? ' checked' : '') + '> Also send it by email</label>' +
+      '<p class="hint msg-sum" id="msg-sum">' + msgSummary(m) + '</p>' +
+      '<div class="row-actions"><button class="btn primary' + (S.armed === 'msg-send' ? ' armed' : '') + '" type="button" data-act="msg-send">' +
+        (S.armed === 'msg-send' ? 'Send to ' + plural(msgRecipients(m).length, 'advocate') + '?' : 'Send message') + '</button>' +
+      '<button class="btn ghost" type="button" data-act="msg-clear">Clear</button></div></section>';
+    var list = d.messages || [];
+    h += '<section class="card" aria-labelledby="ms-h"><div class="card-head"><h2 id="ms-h">Sent</h2><span class="hint">' + plural(list.length, 'message') + '</span></div>';
+    if (!list.length) h += '<div class="empty">Nothing sent yet.</div>';
+    else h += '<div class="msg-sent">' + list.map(function (x) {
+      var armed = S.armed === 'msg-del:' + x.id;
+      return '<details class="ms-row"><summary><span class="ms-main"><span class="ms-title">' + (x.kind === 'update' ? '<span class="pill new">Portal update</span> ' : '') + esc(x.title) + '</span>' +
+          '<span class="ms-meta">' + fmtWhen(x.at) + ' · from ' + esc(x.from) + ' · to ' + esc(x.audience) + '</span></span>' +
+          '<span class="ms-read" title="Advocates who opened their messages since it was sent">Read by ' + x.read + ' of ' + x.to + '</span></summary>' +
+        '<div class="ms-body">' + esc(x.body) + '</div><div class="row-actions ms-foot"><span class="hint">' + x.pushed + ' phone notifications' + (x.emailed ? ' · ' + x.emailed + ' emails' : '') + '</span>' +
+        '<button class="btn ghost sm danger' + (armed ? ' armed' : '') + '" type="button" data-act="msg-del" data-id="' + esc(x.id) + '" style="margin-left:auto">' + (armed ? 'Remove for everyone?' : 'Remove') + '</button></div></details>';
+    }).join('') + '</div>';
+    return h + '</section>';
+  }
+  function peopleChecks(m, q) {
+    return S.data.creators.filter(function (c) { return !q || c.name.toLowerCase().indexOf(q) >= 0; }).map(function (c) {
+      return '<label class="check msg-person"><input type="checkbox" data-msg-person="' + esc(c.id) + '"' + (m.people.indexOf(c.id) >= 0 ? ' checked' : '') + '> ' + esc(c.name) + '</label>';
+    }).join('') || '<p class="hint">No one matches.</p>';
   }
   function allTags() {
     var seen = {}, out = [];
@@ -1352,7 +1534,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     var m = cr.perf && cr.perf.month;
     if (!m || !cr.accounts.length) return '<span class="faint">—</span>';
     var cls = m.status === 'done' ? 'ok' : m.status === 'on' ? 'lock' : 'bad';
-    return '<span class="pill ' + cls + '" title="' + (m.status === 'behind' ? 'Should be at ' + m.expected + ' by today' : m.status === 'done' ? 'Quota reached' : 'On track') + '">' + m.count + ' / ' + m.quota + '</span>';
+    return '<span class="pill ' + cls + '" title="' + (m.status === 'behind' ? 'Should be at ' + m.expected + ' by today' : m.status === 'done' ? 'Quota reached' : 'On track') + (m.byPay ? ' · pay month ' + fmtDate(m.start) + ' – ' + fmtDate(m.end) : ' · calendar month (no pay date set)') + '">' + m.count + ' / ' + m.quota + '</span>';
   }
   function trackingNote() {
     var t = S.data.tracking;
@@ -1408,21 +1590,21 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     months.forEach(function (m) { max = Math.max(max, m.campaign + m.filler); });
     var px = function (v) { return Math.round(v / max * PLOT); };
     var cols = months.map(function (m) {
-      var t = m.campaign + m.filler, name = MONTH_LONG[+m.month.slice(5, 7) - 1];
+      var t = m.campaign + m.filler, name = m.byPay ? fmtDate(m.start) + ' – ' + fmtDate(m.end) : MONTH_LONG[+m.month.slice(5, 7) - 1];
       var stack = t ? '<span class="mb-stack">' + (m.filler ? '<i class="mb-f" style="height:' + Math.max(3, px(m.filler)) + 'px"></i>' : '') +
           (m.campaign ? '<i class="mb-c" style="height:' + Math.max(3, px(m.campaign)) + 'px"></i>' : '') + '</span>'
         : '<span class="mb-stack"><i class="mb-0"></i></span>';
       var inner = '<span class="mb-n' + (t ? '' : ' zero') + '">' + t + '</span>' + stack;
       var label = name + ': ' + m.campaign + ' commissioned, ' + m.filler + ' filler';
       return clickable && t
-        ? '<button type="button" class="mb-col zoomable" data-act="drill-month" data-m="' + esc(m.month) + '" aria-label="' + esc(label + '. Open the videos') + '" title="' + esc(label) + '">' + inner + '</button>'
+        ? '<button type="button" class="mb-col zoomable" data-act="drill-month" data-m="' + esc(m.start || m.month) + '" data-end="' + esc(m.end || '') + '" data-pay="' + (m.byPay ? 1 : '') + '" aria-label="' + esc(label + '. Open the videos') + '" title="' + esc(label) + '">' + inner + '</button>'
         : '<div class="mb-col" title="' + esc(label) + '">' + inner + '</div>';
     }).join('');
     var n = months.length;
     return '<div class="mb"><div class="mb-plot" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' +
       (quota ? '<div class="mb-quota" style="bottom:' + px(quota) + 'px" title="Quota: ' + quota + ' a month"></div>' : '') + cols + '</div>' +
       '<div class="mb-x" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + months.map(function (m, i) {
-        return '<span' + (i === n - 1 ? ' class="now"' : '') + '>' + MONTH_SHORT[+m.month.slice(5, 7) - 1] + '</span>';
+        return '<span' + (i === n - 1 ? ' class="now"' : '') + '>' + (m.byPay ? fmtDate(m.start) : MONTH_SHORT[+m.month.slice(5, 7) - 1]) + '</span>';
       }).join('') + '</div></div>';
   }
   /* Zoom like Stellar OS analytics: the page swells and fades from the point clicked, then the new view grows out of it. */
@@ -1443,17 +1625,19 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       setTimeout(function () { w.classList.remove('zoom-in', 'zoom-out'); }, 600);
     }, back ? 140 : 170);
   }
+  function inDrill(v) { var dr = S.drill; return dr.end ? v.postedOn >= dr.month && v.postedOn <= dr.end : v.postedOn.slice(0, 7) === dr.month.slice(0, 7); }
   /** One month of a creator's videos, commissioned and filler apart. */
   function monthDrill(cr) {
-    var st = S.cstats && S.cstats[cr.id], mk = S.drill.month, name = MONTH_LONG[+mk.slice(5, 7) - 1] + ' ' + mk.slice(0, 4);
+    var st = S.cstats && S.cstats[cr.id], dr = S.drill, mk = dr.month;
+    var name = dr.byPay ? fmtDate(mk) + ' – ' + fmtDate(dr.end) + ' ' + dr.end.slice(0, 4) : MONTH_LONG[+mk.slice(5, 7) - 1] + ' ' + mk.slice(0, 4);
     var h = '<button class="back" type="button" data-act="drill-back">← Back to ' + esc(cr.name) + '</button>';
-    var vids = ((st && (st.videos || st.recent)) || []).filter(function (v) { return v.postedOn.slice(0, 7) === mk; });
+    var vids = ((st && (st.videos || st.recent)) || []).filter(function (v) { return inDrill(v); });
     var camp = vids.filter(function (v) { return v.kind === 'Campaign'; }), fill = vids.filter(function (v) { return v.kind !== 'Campaign'; });
     var views = vids.reduce(function (a, v) { return a + v.views; }, 0), inter = vids.reduce(function (a, v) { return a + v.likes + v.comments + v.shares; }, 0);
     var med = vids.map(function (v) { return v.views; }).sort(function (a, b) { return a - b; }), md = med.length ? (med.length % 2 ? med[(med.length - 1) / 2] : Math.round((med[med.length / 2 - 1] + med[med.length / 2]) / 2)) : 0;
     var q = cr.perf && cr.perf.month ? cr.perf.month.quota : 0;
     h += '<section class="drill-head"><div class="crumbs"><button class="subtle-link" type="button" data-act="drill-back">' + esc(cr.name) + '</button> <span>›</span> Posts per month <span>›</span></div>' +
-      '<h1>' + esc(name) + '</h1><p class="lede">' + plural(vids.length, 'video') + (q ? ' of a ' + q + '-video quota' : '') + ' · every TikTok link they posted this month</p></section>';
+      '<h1>' + esc(name) + '</h1><p class="lede">' + plural(vids.length, 'video') + (q ? ' of a ' + q + '-video quota' : '') + ' · every TikTok link they posted ' + (dr.byPay ? 'in this pay month (from their pay date)' : 'this month') + '</p></section>';
     h += '<div class="pf-minis drill-stats">' +
       '<div class="card pf-stat"><div class="k">Commissioned</div><div class="v">' + camp.length + '</div><div class="s">' + (vids.length ? Math.round(camp.length / vids.length * 100) : 0) + '% of the month</div></div>' +
       '<div class="card pf-stat"><div class="k">Filler</div><div class="v">' + fill.length + '</div><div class="s">' + (vids.length ? Math.round(fill.length / vids.length * 100) : 0) + '% of the month</div></div>' +
@@ -1527,15 +1711,15 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     h += '<div class="pf-top">';
     if (m) {
       var view = S.quotaView || load('cp-quota-view') || 'ring';
-      var today = todayIso(), day = +today.slice(8, 10), dim = new Date(+today.slice(0, 4), +today.slice(5, 7), 0).getDate(), left = dim - day;
-      var monthName = MONTH_LONG[+today.slice(5, 7) - 1];
+      var today = todayIso(), left = m.daysLeft != null ? m.daysLeft : new Date(+today.slice(0, 4), +today.slice(5, 7), 0).getDate() - +today.slice(8, 10);
+      var period = m.byPay ? 'this pay month' : MONTH_LONG[+today.slice(5, 7) - 1], until = m.end ? ' (until ' + fmtDate(m.end) + ')' : '';
       var togo = Math.max(0, m.quota - m.count);
       var status = m.status === 'done' ? 'Quota reached' : m.status === 'on' ? 'On track · ' + togo + ' to go' : 'Behind · ' + togo + ' to go';
-      var why = m.status === 'done' ? 'They’ve posted all ' + m.quota + ' videos for ' + monthName + '.'
-        : 'Should be at ' + m.expected + ' by today. ' + (left === 0 ? 'Last day of ' + monthName + '.' : plural(left, 'day') + ' left in ' + monthName + '.');
+      var why = m.status === 'done' ? 'They’ve posted all ' + m.quota + ' videos for ' + period + until + '.'
+        : 'Should be at ' + m.expected + ' by today. ' + (left === 0 ? 'Last day of ' + period + '.' : plural(left, 'day') + ' left in ' + period + until + '.');
       var legend = '<div class="pf-legend"><span><i class="sw c"></i><b>' + m.campaign + '</b> commissioned</span><span><i class="sw f"></i><b>' + (m.count - m.campaign) + '</b> filler</span>' +
         (view === 'squares' && m.status !== 'done' ? '<span><i class="sw p"></i>Where they should be today</span>' : '') + '</div>';
-      h += '<div class="card pf-hero"><div class="pf-hero-head"><span class="k">Videos this month</span>' +
+      h += '<div class="card pf-hero"><div class="pf-hero-head"><span class="k">' + (m.byPay ? 'Videos this pay month <span class="faint">· ' + fmtDate(m.start) + ' – ' + fmtDate(m.end) + '</span>' : 'Videos this month') + '</span>' +
         '<div class="seg sm" role="group" aria-label="Show this month as"><button type="button" data-act="quota-view" data-v="ring" aria-pressed="' + (view === 'ring') + '">Ring</button>' +
         '<button type="button" data-act="quota-view" data-v="squares" aria-pressed="' + (view === 'squares') + '">Squares</button></div></div>';
       if (view === 'squares') h += '<div class="pf-sq-wrap"><div class="pf-status st-' + m.status + '">' + status + '<span class="pf-count">' + m.count + ' <span class="of">/ ' + m.quota + '</span></span></div>' +
@@ -2070,7 +2254,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
       h += '</div>' + sortSelect() + (sel.length ? '<span class="hint">Showing ' + plural(list.length, 'creator') + '</span>' : '') + exportBtn() + '</div>';
     } else h += '<div class="gdrop-row">' + sortSelect() + exportBtn() + '</div>';
     h += trackingNote();
-    h += '<section class="card"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Groups</th><th>Accounts</th><th>Campaigns</th><th>Logins</th>' + (d.tracking.on ? '<th>This month</th>' : '') + '<th>Private link</th><th></th></tr></thead><tbody>' + list.map(function (cr) {
+    h += '<section class="card"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Groups</th><th>Accounts</th><th>Campaigns</th><th>Logins</th>' + (d.tracking.on ? '<th title="From each advocate’s pay date to the next one (calendar month if no pay date is set)">This pay month</th>' : '') + '<th>Private link</th><th></th></tr></thead><tbody>' + list.map(function (cr) {
       var armedDel = S.armed === 'delcr:' + cr.id;
       var nCamps = d.members.filter(function (m) { var c = m.creatorId === cr.id && campaignById(m.campaignId); return c && c.status === 'Active'; }).length;
       var accs = cr.accounts || [];
@@ -2262,6 +2446,15 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
   var actions = {
     'add-row': function () { var prev = S.rows[S.rows.length - 1]; S.rows.push({ link: '', date: prev.date || todayIso(), account: prev.account, newAcc: prev.newAcc }); S.result = null; render(); var el = document.getElementById('link-' + (S.rows.length - 1)); if (el) el.focus(); },
     'acc-cancel': function (el) { var r = S.rows[+el.dataset.i]; r.newAcc = false; r.account = defaultAccount(); render(); },
+    'open-notifs': function () { S.ctab = 'notifs'; markSeen('notifs'); render(); window.scrollTo(0, 0); },
+    'open-msgs': function () { S.ctab = 'msgs'; markSeen('msgs'); render(); window.scrollTo(0, 0); },
+    'notif-open': function (el) {
+      var c = S.data.campaigns.filter(function (x) { return x.id === el.dataset.c; })[0]; if (!c) return;
+      S.ctab = 'campaigns';
+      if (!isRunning(c)) { S.archiveOpen = true; S.openArchived = c.id; }
+      render();
+      var card = document.getElementById('camp-' + c.id); if (card) card.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+    },
     'archive-toggle': function () { S.archiveOpen = !S.archiveOpen; if (!S.archiveOpen) S.openArchived = null; render(); },
     'arch-open': function (el) { S.openArchived = el.dataset.id; render(); },
     'arch-close': function () { S.openArchived = null; render(); },
@@ -2458,13 +2651,36 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     'only-problems': function () { S.onlyProblems = !S.onlyProblems; render(); },
     'only-unsent': function () { S.onlyUnsent = !S.onlyUnsent; render(); },
     'a-range': function (el) { S.aRange = el.dataset.v; render(); },
-    'drill-month': function (el, ev) { var id = S.creatorId, mk = el.dataset.m; zoomTo(function () { S.drill = { creatorId: id, month: mk }; }, ev); },
+    'drill-month': function (el, ev) { var id = S.creatorId, mk = el.dataset.m, end = el.dataset.end, pay = !!el.dataset.pay; zoomTo(function () { S.drill = { creatorId: id, month: mk, end: end, byPay: pay }; }, ev); },
     'drill-back': function (el, ev) { zoomTo(function () { S.drill = null; }, ev, true); },
     'copy-month': function (el) {
       var cr = creatorById(S.creatorId), st = cr && S.cstats && S.cstats[cr.id]; if (!st || !S.drill) return;
-      var links = (st.videos || st.recent).filter(function (v) { return v.postedOn.slice(0, 7) === S.drill.month && ((v.kind === 'Campaign') === (el.dataset.k === 'c')); }).map(function (v) { return v.url; });
+      var links = (st.videos || st.recent).filter(function (v) { return inDrill(v) && ((v.kind === 'Campaign') === (el.dataset.k === 'c')); }).map(function (v) { return v.url; });
       copy(links.join('\n'));
     },
+    'msg-kind': function (el) {
+      var m = msgDraft(), was = m.kind; m.kind = el.dataset.v;
+      var untouched = !m.draft || (m.title === m.draft.title && m.body === m.draft.body);
+      if (m.kind === 'update' && was !== 'update' && ((!m.title && !m.body) || untouched)) { m.covers = (S.data.whatsNew || []).map(function (c) { return c.id; }); setUpdateDraft(m); }
+      if (m.kind === 'message' && was === 'update' && m.draft && untouched) { m.title = ''; m.body = ''; m.draft = null; m.covers = []; }
+      render();
+    },
+    'msg-to': function (el) { msgDraft().to = el.dataset.v; render(); },
+    'msg-group': function (el) { var m = msgDraft(), g = el.dataset.v, i = m.groups.indexOf(g); if (i >= 0) m.groups.splice(i, 1); else m.groups.push(g); render(); },
+    'msg-clear': function () { S.msg = null; S.armed = null; render(); },
+    'msg-send': function () {
+      var m = msgDraft();
+      if (!String(m.from).trim()) { toast('Add who it’s from, e.g. your name.', true); return; }
+      if (!String(m.title).trim() || !String(m.body).trim()) { toast('Add a title and a message.', true); return; }
+      if (!msgRecipients(m).length) { toast('Choose who gets it.', true); return; }
+      if (!arm('msg-send')) return;
+      var to = m.kind === 'update' || m.to === 'all' ? { all: true } : m.to === 'groups' ? { groups: m.groups } : { people: m.people };
+      call('adminSendMessage', [S.key, { kind: m.kind, from: m.from, title: m.title, body: m.body, to: to, push: m.push, email: m.email, covers: m.kind === 'update' ? m.covers : [] }], function (d) {
+        var r = d.messageSent; S.msg = null; setData(d);
+        toast('Sent to ' + plural(r.to, 'advocate') + (r.pushed ? ' · ' + r.pushed + ' phone notifications' : '') + (r.emailed ? ' · ' + r.emailed + ' emails' : ''));
+      });
+    },
+    'msg-del': function (el) { if (!arm('msg-del:' + el.dataset.id)) return; call('adminDeleteMessage', [S.key, el.dataset.id], function (d) { setData(d); toast('Message removed'); }); },
     'quota-view': function (el) { S.quotaView = el.dataset.v; store('cp-quota-view', el.dataset.v); render(); },
     'a-reload': function () { S.roster = null; S.rosterErr = null; render(); },
     'show-probs': function () { S.showProbs = !S.showProbs; render(); },
@@ -2535,7 +2751,7 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
     var el = ev.target.closest('[data-act]');
     if (!el || el.dataset.act === 'member') return;
     // While waiting on Google, moving around is fine; anything that saves says why it can't run yet
-    var NAV = /^(tab|open|back|open-cr|back-cr|ctab|filter|group-filter|group-match|gdrop|row-exp|group-all|export-accounts|track-errs|cancel-edit|cancel-cr-edit|cancel-mine|lg-cancel|al-cancel|lg-req-cancel|show-old|close-tip|show-tip|tip-os|push-hint-close|drill-month|drill-back|quota-view|a-range|all-recent|drill-all|archive-toggle|arch-open|arch-close)$/;
+    var NAV = /^(tab|open|back|open-cr|back-cr|ctab|filter|group-filter|group-match|gdrop|row-exp|group-all|export-accounts|track-errs|cancel-edit|cancel-cr-edit|cancel-mine|lg-cancel|al-cancel|lg-req-cancel|show-old|close-tip|show-tip|tip-os|push-hint-close|drill-month|drill-back|quota-view|a-range|all-recent|drill-all|archive-toggle|arch-open|arch-close|open-notifs|open-msgs|notif-open|msg-kind|msg-to|msg-group|msg-clear)$/;
     if (S.busy && !NAV.test(el.dataset.act)) { ev.preventDefault(); stillBusy(); return; }
     var fn = actions[el.dataset.act]; if (fn) { ev.preventDefault(); fn(el, ev); }
   });
@@ -2544,6 +2760,17 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && S.gOpen) { S.gOpen = false; render(); } });
   app.addEventListener('change', function (ev) {
+    var mt = ev.target;
+    if (S.msg && mt.dataset.cover) {
+      var ci = S.msg.covers.indexOf(mt.dataset.cover);
+      if (mt.checked && ci < 0) S.msg.covers.push(mt.dataset.cover); if (!mt.checked && ci >= 0) S.msg.covers.splice(ci, 1);
+      setUpdateDraft(S.msg); render(); return;
+    }
+    if (S.msg && (mt.id === 'msg-push' || mt.id === 'msg-email' || mt.dataset.msgPerson)) {
+      if (mt.id === 'msg-push') S.msg.push = mt.checked; else if (mt.id === 'msg-email') S.msg.email = mt.checked;
+      else { var i = S.msg.people.indexOf(mt.dataset.msgPerson); if (mt.checked && i < 0) S.msg.people.push(mt.dataset.msgPerson); if (!mt.checked && i >= 0) S.msg.people.splice(i, 1); }
+      var sm = document.getElementById('msg-sum'); if (sm) sm.innerHTML = msgSummary(S.msg); S.armed = null; return;
+    }
     var el = ev.target;
     if (el.dataset.act === 'member') {
       var on = el.checked;
@@ -2583,6 +2810,11 @@ main.wrap.zoom-out { animation: cp-zoom-out .36s cubic-bezier(0.2, 0.8, 0.2, 1) 
   });
   app.addEventListener('input', function (ev) {
     var el = ev.target;
+    if (el.dataset.msg && S.msg) {
+      S.msg[el.dataset.msg] = el.value;
+      if (el.dataset.msg === 'q') { var pp = document.getElementById('msg-people'); if (pp) pp.innerHTML = peopleChecks(S.msg, el.value.toLowerCase()); }
+      return;
+    }
     if (S.edit && (el.dataset.e || el.dataset.snd || el.dataset.mv)) setTimeout(function () { var cn = document.getElementById('e-chg'); if (cn && S.edit) cn.innerHTML = changeNote(S.edit); }, 0);
     if (el.id === 'e-search' && S.edit) { S.edit.q = el.value; S.sugOpen = true; refreshSuggest(); return; }
     if (el.dataset.mv && S.edit) {
